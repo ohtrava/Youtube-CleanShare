@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube CleanShare",
+  "version": "1.0.2",
+  "description": "Automatically cleans YouTube share links from telemetry",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@youtube-cleanshare",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "cleaner.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
